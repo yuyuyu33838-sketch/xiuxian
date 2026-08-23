@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
+<meta name="theme-color" content="#07130f" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="苍岚仙族" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="apple-touch-icon" href="./icon-192.png" />
+<title>苍岚仙族 · AI修仙家族模拟器</title>
+<style>
+:root{
+  --bg:#06100d; --panel:#0b1b16; --panel2:#10271f; --line:#24473a;
+  --text:#efe4c4; --muted:#8da49a; --jade:#65d4b7; --jade2:#2f8f79;
+  --gold:#d6b16a; --gold2:#745a2e; --red:#d97777; --blue:#75b9d8; --purple:#a485c5;
+  --shadow:0 18px 55px rgba(0,0,0,.36);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:#040a08;color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",sans-serif}
+body{background:radial-gradient(circle at 50% -8%,#17392f 0,#07130f 34%,#030806 75%)}
+button,select,input{font:inherit}
+button{cursor:pointer}
+.app{max-width:430px;margin:0 auto;min-height:100dvh;position:relative;padding-bottom:92px;background:linear-gradient(180deg,rgba(7,20,16,.22),rgba(3,8,6,.54))}
+.topbar{position:sticky;top:0;z-index:20;padding:calc(env(safe-area-inset-top) + 9px) 14px 9px;background:linear-gradient(180deg,rgba(4,12,10,.98),rgba(4,12,10,.9),rgba(4,12,10,.58));backdrop-filter:blur(18px);border-bottom:1px solid rgba(72,118,102,.12)}
+.brandrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brandbox{min-width:0}.brand{font-weight:860;letter-spacing:.08em;font-size:19px}.era{font-size:10px;color:var(--muted);margin-top:3px}
+.advance{border:1px solid #7a6334;background:linear-gradient(180deg,#4a3c20,#251f12);color:#f6dfad;padding:8px 10px;border-radius:12px;font-weight:760;font-size:12px;box-shadow:0 8px 22px rgba(0,0,0,.22)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px}
+.stat{padding:8px 7px;border:1px solid rgba(82,139,121,.24);border-radius:13px;background:rgba(12,30,24,.84);min-width:0}
+.stat b{display:block;font-size:14px;color:#f6e9c8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stat span{font-size:9px;color:var(--muted)}
+.screen{display:none;padding:8px 13px 26px}.screen.active{display:block}
+.hero{border:1px solid rgba(214,177,106,.34);border-radius:23px;padding:16px;background:linear-gradient(155deg,rgba(18,53,43,.94),rgba(8,21,17,.98) 62%),radial-gradient(circle at 80% 12%,rgba(101,212,183,.3),transparent 34%);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid rgba(101,212,183,.13);border-radius:50%;right:-85px;top:-92px;box-shadow:0 0 0 28px rgba(101,212,183,.025),0 0 0 58px rgba(101,212,183,.018)}
+.hero h1{font-size:28px;margin:7px 0 4px;letter-spacing:.08em}.kicker{font-size:10px;color:var(--jade);letter-spacing:.18em;text-transform:uppercase}.muted,.meta{color:var(--muted)}.meta{font-size:11px;line-height:1.55}.hero .meta{position:relative;z-index:2}
+.progress{height:7px;background:#17352c;border-radius:99px;overflow:hidden;margin-top:12px}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--jade),var(--gold));border-radius:99px}
+.hero-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:13px;position:relative;z-index:2}.mini{padding:8px;border:1px solid rgba(88,142,125,.2);border-radius:11px;background:rgba(5,18,14,.48)}.mini b{display:block;font-size:13px}.mini small{font-size:9px;color:var(--muted)}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 9px;gap:10px}.section-title h2{font-size:15px;margin:0}.section-title small{font-size:10px;color:var(--muted)}
+.card{border:1px solid rgba(78,128,110,.28);border-radius:18px;background:linear-gradient(180deg,rgba(13,34,27,.94),rgba(7,20,16,.98));padding:13px;margin-bottom:9px;box-shadow:0 9px 26px rgba(0,0,0,.15)}
+.card.event{border-color:rgba(214,177,106,.38);background:linear-gradient(135deg,rgba(47,38,17,.78),rgba(10,29,23,.97) 58%)}
+.row{display:flex;align-items:center;gap:10px}.grow{flex:1;min-width:0}.row b{font-size:13px}.avatar{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;flex:0 0 auto;background:radial-gradient(circle,#2b6857,#0d2a22 72%);border:1px solid #467d6a;font-weight:850;color:#dbfff5;box-shadow:inset 0 0 18px rgba(102,213,184,.12)}
+.avatar.gold{background:radial-gradient(circle,#675333,#241d11 75%);border-color:#896d3d;color:#ffe6b4}.avatar.purple{background:radial-gradient(circle,#523c69,#20172d 75%);border-color:#71558e}.avatar.red{background:radial-gradient(circle,#653738,#281616 75%);border-color:#8d4c4c}
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}.chip{font-size:9px;border:1px solid #31564a;border-radius:999px;padding:3px 6px;color:#bfd1ca;background:#091a15}.chip.gold{border-color:#6e5a31;color:#efd59c}.chip.red{border-color:#744343;color:#eab1b1}.chip.blue{border-color:#3e697a;color:#afd7e7}
+.btn{border:1px solid #755f35;background:linear-gradient(180deg,#44371f,#231e12);color:#f4ddb0;border-radius:12px;padding:9px 11px;font-weight:750;font-size:11px}.btn.ghost{background:#091b16;border-color:#31564b;color:#bde5d8}.btn.jade{border-color:#397f6d;background:linear-gradient(180deg,#164438,#0d2a23);color:#c8f5e9}.btn.danger{border-color:#754242;background:#2b1717;color:#efbbbb}.btn:disabled{opacity:.42;cursor:default}
+.actions{display:flex;gap:7px;margin-top:11px}.actions .btn{flex:1}.notice{padding:10px 11px;border-left:3px solid var(--gold);background:rgba(55,45,19,.4);border-radius:10px;color:#dccb9a;font-size:11px;line-height:1.55;margin-top:9px}
+.alert{display:flex;gap:9px;padding:10px;border-radius:13px;background:rgba(122,49,49,.14);border:1px solid rgba(180,84,84,.28);margin-bottom:9px}.alert b{font-size:12px}.alert .meta{margin-top:2px}
+.tabs{display:flex;gap:6px;overflow:auto;padding:2px 0 8px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tabpill{white-space:nowrap;padding:7px 10px;border:1px solid #2f5146;border-radius:999px;color:#a8bcb5;background:#081914;font-size:10px}.tabpill.active{color:#06130f;background:var(--jade);border-color:var(--jade);font-weight:800}
+.list{display:flex;flex-direction:column;gap:8px}.person{display:flex;align-items:center;gap:9px;padding:10px;border:1px solid rgba(68,114,98,.24);border-radius:15px;background:rgba(7,22,17,.72)}.person .avatar{width:42px;height:42px;border-radius:13px}.person b{font-size:13px}.person small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.person.danger{border-color:rgba(193,93,93,.36)}
+.cultivate{display:grid;grid-template-columns:86px 1fr;gap:13px;align-items:center}.ring{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;position:relative;background:conic-gradient(var(--jade) 0 68%,#16392f 68% 100%)}.ring:after{content:"";width:66px;height:66px;border-radius:50%;background:#0a1d17;position:absolute}.ring span{z-index:2;font-weight:850;color:#f4dfae}.resources{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:11px}.res{text-align:center;padding:8px 3px;border:1px solid #29493f;border-radius:11px;background:#081a15}.res b{display:block;font-size:12px}.res small{font-size:8px;color:var(--muted)}
+.choice{width:100%;text-align:left;margin-top:7px;padding:11px;border-radius:13px;border:1px solid #33594c;background:#0d2720;color:#e8e0c5}.choice b{display:block;font-size:12px}.choice small{color:#8fa39b;font-size:9px;line-height:1.45}.choice.selected{border-color:#c8a45f;background:linear-gradient(135deg,#342b18,#0d2720 70%)}
+.map{position:relative;min-height:405px;border:1px solid rgba(88,137,120,.32);border-radius:22px;overflow:hidden;background:radial-gradient(circle at 24% 20%,rgba(99,211,183,.18),transparent 22%),radial-gradient(circle at 75% 68%,rgba(132,91,170,.22),transparent 26%),linear-gradient(145deg,#0d2b26,#071714 61%,#070f0d)}.map:before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,#78c9b1 1px,transparent 1px);background-size:31px 31px;opacity:.08}.route{position:absolute;height:1px;background:linear-gradient(90deg,transparent,#4c786b,transparent);transform-origin:left center;opacity:.7}
+.node{position:absolute;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;text-align:center;border:1px solid #4f8b78;background:radial-gradient(circle,#173f34,#0b201a 70%);box-shadow:0 0 24px rgba(99,211,183,.12);font-size:9px;color:#d9ece6;padding:6px;z-index:2}.node.gold{border-color:#9a7b3b;box-shadow:0 0 24px rgba(214,177,106,.18)}.node.purple{border-color:#77598e}.node.red{border-color:#8d4d4d}.node.locked{opacity:.46;filter:grayscale(.4)}.node .dot{font-size:16px;display:block;margin-bottom:2px}
+.expedition{display:flex;align-items:center;gap:9px;padding:10px;border:1px solid rgba(89,128,115,.25);background:rgba(6,19,15,.72);border-radius:14px;margin-top:8px}.expedition .bar{height:5px;border-radius:99px;background:#17342b;overflow:hidden;margin-top:5px}.expedition .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--jade),var(--gold))}
+.tree-wrap{overflow-x:auto;padding-bottom:8px}.tree{min-width:390px}.gen{display:flex;justify-content:center;gap:14px;position:relative;margin:22px 0}.gen:before{content:"";position:absolute;top:-10px;left:20%;right:20%;border-top:1px solid #31564a}.member{width:70px;text-align:center}.member .avatar{margin:0 auto;width:42px;height:42px;border-radius:50%}.member b{display:block;font-size:10px;margin-top:4px}.member small{font-size:8px;color:var(--muted)}
+.timeline{position:relative;padding-left:18px}.timeline:before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:1px;background:#31564a}.chron{position:relative;padding:9px 10px;margin-bottom:8px;border:1px solid rgba(73,112,99,.24);border-radius:13px;background:#091a15}.chron:before{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:var(--gold);left:-16px;top:14px;box-shadow:0 0 10px rgba(214,177,106,.35)}.chron b{font-size:11px}.chron p{font-size:10px;color:var(--muted);margin:3px 0 0;line-height:1.5}
+.bottom{position:fixed;z-index:30;left:50%;bottom:0;transform:translateX(-50%);width:min(430px,100%);padding:7px 9px calc(7px + env(safe-area-inset-bottom));background:rgba(4,13,10,.95);backdrop-filter:blur(18px);border-top:1px solid rgba(70,116,100,.32);display:grid;grid-template-columns:repeat(5,1fr)}.nav{border:0;background:none;color:#708b80;padding:6px 2px;font-size:9px}.nav b{display:block;font-size:17px;margin-bottom:2px}.nav.active{color:#f1dba8}
+.modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.72);display:none;align-items:flex-end;justify-content:center}.modal.show{display:flex}.sheet{width:min(430px,100%);max-height:86dvh;overflow:auto;border-radius:24px 24px 0 0;background:#091b16;border:1px solid #31564a;padding:17px 15px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -30px 90px rgba(0,0,0,.5)}.sheet h3{margin:4px 0 8px;font-size:18px}.sheet p{color:#a5bab1;line-height:1.65;font-size:11px}.sheet-head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.close{border:0;background:#112a22;color:#9fb8ae;width:30px;height:30px;border-radius:10px}
+.formlabel{font-size:9px;color:var(--muted);display:block;margin:11px 0 5px}.select{width:100%;padding:10px;border-radius:11px;background:#071713;border:1px solid #31564a;color:#dfdfca}
+.toast{position:fixed;z-index:120;left:50%;bottom:96px;transform:translateX(-50%) translateY(18px);opacity:0;background:#1a2d26;border:1px solid #41665a;color:#eee4c9;padding:9px 12px;border-radius:999px;transition:.22s;white-space:nowrap;font-size:10px;max-width:88vw;overflow:hidden;text-overflow:ellipsis}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.empty{padding:22px 12px;text-align:center;border:1px dashed #31564a;border-radius:16px;color:var(--muted);font-size:11px}
+.risk{font-size:9px;color:#d9c48f;margin-left:auto}.separator{height:1px;background:rgba(71,115,100,.2);margin:12px 0}
+@media (min-width:700px){body{padding:18px 0}.app{border:1px solid #17382e;border-radius:28px;overflow:hidden;min-height:calc(100dvh - 36px);box-shadow:0 30px 100px rgba(0,0,0,.5)}.topbar{border-radius:28px 28px 0 0}.bottom{bottom:18px;border-radius:0 0 28px 28px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <div class="brandrow">
+    <div class="brandbox"><div class="brand" id="brandName">苍岚叶氏</div><div class="era" id="eraText">大乾历 1193 年 · 春一月</div></div>
+    <button class="advance" id="advanceBtn">推进 1 月</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="spiritStat">12.86万</b><span>灵石</span></div>
+    <div class="stat"><b id="peopleStat">8</b><span>族人</span></div>
+    <div class="stat"><b id="fortuneStat">48.6</b><span>气运</span></div>
+    <div class="stat"><b id="powerStat">筑基</b><span>最高境界</span></div>
+  </div>
+</header>
+<main>
+<section class="screen active" id="home"></section>
+<section class="screen" id="people"></section>
+<section class="screen" id="cultivation"></section>
+<section class="screen" id="world"></section>
+<section class="screen" id="genealogy"></section>
+</main>
+<nav class="bottom">
+  <button class="nav active" data-go="home"><b>⌂</b>家族</button>
+  <button class="nav" data-go="people"><b>◉</b>族人</button>
+  <button class="nav" data-go="cultivation"><b>△</b>修炼</button>
+  <button class="nav" data-go="world"><b>◇</b>世界</button>
+  <button class="nav" data-go="genealogy"><b>冊</b>族谱</button>
+</nav>
+</div>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const REALMS=['凡人','炼气','筑基','紫府','金丹','元婴'];
+const ROOT_QUALITY={'五灵根':42,'四灵根':48,'三灵根':55,'双灵根':65,'水木双灵根':68,'雷灵根':82,'冰灵根':80,'天灵根':96};
+const EVENT_POOL=[
+ {id:'merchant',title:'万宝商会来访',tag:'经营事件',desc:'一支万宝商会船队停靠青崖岛，愿以灵石交换丹药，也出售少量突破资源。',intel:'商队三日后离开。当前筑基丹库存紧张。'},
+ {id:'wanderer',title:'落魄散修求庇护',tag:'人物事件',desc:'一名炼气七层散修自称遭仇家追杀，希望投靠叶氏，并愿贡献一门残缺阵法。',intel:'对方来历不明，但阵道天赋似乎不错。'},
+ {id:'mine',title:'青木灵矿出现争端',tag:'外交事件',desc:'王氏修士越界采掘青木灵矿，双方巡守已经发生冲突。',intel:'若强硬处理，王氏关系会进一步恶化。'},
+ {id:'beast',title:'东海兽潮异动',tag:'灾变事件',desc:'海兽开始向青崖岛外围聚集，灵田与渔场可能受到冲击。',intel:'家族防御阵法尚未完全修复。'},
+ {id:'child',title:'族中幼童显露灵机',tag:'血脉事件',desc:'一名旁支幼童在祠堂祭祖时引动灵气，疑似拥有罕见灵根。',intel:'若投入测灵资源，可提前确认资质。'},
+ {id:'auction',title:'东海拍卖会即将举行',tag:'机缘事件',desc:'万宝岛召开十年一度拍卖会，据传将出现紫府功法残卷。',intel:'参与竞拍需要大量灵石，也可能与其他势力结怨。'}
+];
+const LOCATIONS={
+ secret:{name:'天星秘境',risk:'高',months:2,reward:[1.8,5.8],desc:'百年秘境，疑似存在紫府传承。',unlock:true},
+ market:{name:'万宝商会',risk:'低',months:1,reward:[.6,1.6],desc:'贸易、丹药与情报中心。',unlock:true},
+ gu:{name:'顾氏仙岛',risk:'低',months:1,reward:[.4,1.2],desc:'中立筑基家族，可外交与联姻。',unlock:true},
+ abyss:{name:'幽渊洞',risk:'极高',months:3,reward:[3.2,9.5],desc:'魔修遗迹，危险与机缘并存。',unlock:true},
+ mine:{name:'青木灵矿',risk:'中',months:2,reward:[1.4,3.1],desc:'玄铁与灵石矿脉。',unlock:true}
+};
+const initialState={
+ version:2, seed:Math.floor(Math.random()*9999999), year:1193, month:1, family:'苍岚叶氏', island:'青崖岛', region:'东海域', founded:881,
+ spirit:12.86, fortune:48.6, reputation:27, clanLevel:'筑基家族', clanExp:42, inventory:{foundationPill:1,thunderEssence:3,herb:18,formationStone:4},
+ relations:{顾氏:18,王氏:-34,天剑宗:6}, selectedCultivator:'wuyou', currentEvent:{id:'secret_main',title:'天星秘境开启',tag:'重大事件',desc:'东海域出现百年秘境，多方势力已经集结。',intel:'王氏已派出 2 名筑基修士，深处可能存在“紫府传承”。'},
+ pendingEvents:[], expeditions:[], tasks:[
+   {id:'t1',text:'处理当前重大事件',done:false,reward:'气运 +1'},
+   {id:'t2',text:'完成一次探索派遣',done:false,reward:'灵石 +0.5万'},
+   {id:'t3',text:'培养一名可突破族人',done:false,reward:'家族声望 +2'}
+ ],
+ characters:[
+  {id:'xuan',name:'叶玄',gender:'♂',generation:7,age:128,realm:'筑基',stage:'后期',root:'水木双灵根',traits:['沉稳','护短'],talent:78,dao:82,foundation:87,life:180,role:'族长',wish:'突破紫府',status:'正常',focus:true,relations:'叶无忧之父 · 叶清雪族叔',desc:'第七代族长，家族当前的定海神针。'},
+  {id:'qingxue',name:'叶清雪',gender:'♀',generation:7,age:96,realm:'筑基',stage:'中期',root:'冰灵根',traits:['天才','冷静'],talent:91,dao:76,foundation:82,life:180,role:'首席炼丹师',wish:'炼出三品丹',status:'正常',focus:false,relations:'族内炼丹一脉核心',desc:'炼丹天赋极高，性情清冷，对家族责任感很强。'},
+  {id:'wuyou',name:'叶无忧',gender:'♂',generation:7,age:42,realm:'炼气',stage:'九层',root:'雷灵根',traits:['好战','重情'],talent:88,dao:71,foundation:84,life:110,role:'年轻战修',wish:'参加天剑试炼',status:'可突破',focus:true,relations:'叶玄之子',desc:'年轻一代最强战力，性格锋锐，渴望证明自己。'},
+  {id:'qinglan',name:'叶清澜',gender:'♀',generation:7,age:19,realm:'炼气',stage:'四层',root:'五灵根',traits:['悟性极高','旁支'],talent:73,dao:63,foundation:58,life:100,role:'旁支弟子',wish:'查清后山异响',status:'正常',focus:false,relations:'旁支',desc:'灵根平庸但悟性异常，最近频繁独自前往后山。'},
+  {id:'changge',name:'叶长歌',gender:'♂',generation:6,age:151,realm:'筑基',stage:'初期',root:'三灵根',traits:['谨慎','阵道'],talent:64,dao:74,foundation:71,life:180,role:'阵法长老',wish:'修复护岛大阵',status:'寿元偏高',focus:false,relations:'叶玄族叔',desc:'家族阵法长老，经验老辣但突破希望已低。'},
+  {id:'linger',name:'叶灵儿',gender:'♀',generation:8,age:13,realm:'凡人',stage:'',root:'未测',traits:['聪慧','敏感'],talent:0,dao:40,foundation:20,life:90,role:'族中幼童',wish:'参加测灵',status:'待测灵',focus:false,relations:'叶清雪侄女',desc:'尚未正式测灵，常能感知灵气波动。'},
+  {id:'mingyuan',name:'叶明远',gender:'♂',generation:7,age:66,realm:'炼气',stage:'八层',root:'四灵根',traits:['勤勉','忠诚'],talent:58,dao:69,foundation:67,life:100,role:'外务执事',wish:'守住青木灵矿',status:'正常',focus:false,relations:'族内外务一脉',desc:'资质普通，但做事可靠，是家族外务骨干。'},
+  {id:'yueshu',name:'叶月舒',gender:'♀',generation:7,age:52,realm:'炼气',stage:'七层',root:'双灵根',traits:['善交际','务实'],talent:67,dao:61,foundation:63,life:105,role:'商贸执事',wish:'扩大家族商路',status:'正常',focus:false,relations:'叶明远道侣',desc:'擅长商贸与人情往来，是家族稳定现金流的重要人物。'}
+ ],
+ chronicles:[
+  {year:881,text:'叶苍岚于青崖岛立族，族人仅 7 名。'},
+  {year:1042,text:'叶氏诞生首位筑基修士，被东海修真界承认为筑基家族。'},
+  {year:1193,text:'第七代族长叶玄执掌家族，青木灵矿与天星秘境成为新的转折点。'}
+ ]
+};
+let state=loadState();
+let peopleFilter='全部';
+function loadState(){try{const s=JSON.parse(localStorage.getItem('canglan_family_v02'));return s&&s.version===2?s:structuredClone(initialState)}catch(e){return structuredClone(initialState)}}
+function saveState(){localStorage.setItem('canglan_family_v02',JSON.stringify(state))}
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+function rnd(min,max){return Math.random()*(max-min)+min}
+function clamp(v,min,max){return Math.max(min,Math.min(max,v))}
+function fmtSpirit(v){return (Math.round(v*100)/100).toFixed(2)+'万'}
+function realmRank(r){return REALMS.indexOf(r)}
+function topRealm(){return state.characters.slice().sort((a,b)=>realmRank(b.realm)-realmRank(a.realm))[0]?.realm||'凡人'}
+function monthName(m){return ['春一月','春二月','春三月','夏四月','夏五月','夏六月','秋七月','秋八月','秋九月','冬十月','冬十一月','冬十二月'][m-1]}
+function renderHeader(){
+ $('#brandName').textContent=state.family; $('#eraText').textContent=`大乾历 ${state.year} 年 · ${monthName(state.month)}`;
+ $('#spiritStat').textContent=fmtSpirit(state.spirit); $('#peopleStat').textContent=state.characters.length; $('#fortuneStat').textContent=state.fortune.toFixed(1); $('#powerStat').textContent=topRealm();
+}
+function go(id){$$('.screen').forEach(x=>x.classList.toggle('active',x.id===id));$$('.nav').forEach(x=>x.classList.toggle('active',x.dataset.go===id));renderAll();window.scrollTo({top:0,behavior:'smooth'})}
+$$('.nav').forEach(b=>b.onclick=()=>go(b.dataset.go));
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(window.__toast);window.__toast=setTimeout(()=>el.classList.remove('show'),1900)}
+function modal(html){$('#sheet').innerHTML=html;$('#modal').classList.add('show')}
+function closeModal(){$('#modal').classList.remove('show')}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+function sheetHeader(kicker,title){return `<div class="sheet-head"><div><div class="kicker">${kicker}</div><h3>${title}</h3></div><button class="close" onclick="closeModal()">×</button></div>`}
+function progressPct(c){if(c.realm==='炼气') return Math.min(100,parseInt(c.stage)||1)*10; if(c.realm==='筑基') return c.stage==='后期'?86:c.stage==='中期'?58:34; return 22}
+function renderHome(){
+ const event=state.currentEvent;
+ const urgent=state.characters.filter(c=>c.status==='可突破'||c.status==='寿元将尽').length;
+ const done=state.tasks.filter(t=>t.done).length;
+ $('#home').innerHTML=`
+ <div class="hero"><div class="kicker">家族总览</div><h1>${state.family}</h1><div class="meta">${state.island} · ${state.region} · 传承 ${state.year-state.founded} 年</div><div class="progress"><i style="width:${state.clanExp}%"></i></div><div class="meta" style="margin-top:5px">距离“紫府世家” · ${state.clanExp}%</div><div class="hero-grid"><div class="mini"><b>${state.reputation}</b><small>家族声望</small></div><div class="mini"><b>${state.relations.顾氏>0?'+':''}${state.relations.顾氏}</b><small>顾氏关系</small></div><div class="mini"><b>${state.expeditions.length}</b><small>外出队伍</small></div></div></div>
+ ${urgent?`<div class="section-title"><h2>需要关注</h2><small>${urgent} 项</small></div><div class="alert"><div>⚠</div><div><b>族人状态需要处理</b><div class="meta">有族人已达到突破条件或寿元风险区间。</div></div></div>`:''}
+ <div class="section-title"><h2>${event?'当前大事件':'家族平稳'}</h2><small>${event?'必须决策':'暂无紧急事项'}</small></div>
+ ${event?`<div class="card event"><div class="kicker">${event.tag}</div><h3 style="margin:7px 0 5px;font-size:17px">${event.title}</h3><div class="meta">${event.desc}</div><div class="notice">情报：${event.intel}</div><div class="actions"><button class="btn" onclick="openCurrentEvent()">处理事件</button><button class="btn ghost" onclick="toast('事件已保留，推进时间可能改变结果')">稍后</button></div></div>`:`<div class="empty">本月没有必须处理的大事件。推进时间，世界仍会自行演化。</div>`}
+ <div class="section-title"><h2>家族目标</h2><small>${done}/${state.tasks.length} 已完成</small></div>
+ ${state.tasks.map(t=>`<div class="card"><div class="row"><div class="avatar ${t.done?'gold':''}">${t.done?'✓':'令'}</div><div class="grow"><b>${t.text}</b><div class="meta">奖励：${t.reward}</div></div><span class="chip ${t.done?'gold':''}">${t.done?'完成':'进行中'}</span></div></div>`).join('')}
+ <div class="section-title"><h2>家族事务</h2><small>资源与人物</small></div>
+ <div class="card"><div class="row"><div class="avatar gold">丹</div><div class="grow"><b>筑基丹库存 ${state.inventory.foundationPill} 枚</b><div class="meta">叶无忧已达到突破条件；丹药属于稀缺资源。</div></div><button class="btn ghost" onclick="go('cultivation')">安排</button></div></div>
+ <div class="card"><div class="row"><div class="avatar">盟</div><div class="grow"><b>顾氏关系 ${state.relations.顾氏>0?'+':''}${state.relations.顾氏}</b><div class="meta">联姻、贸易和共同探索会改变外交关系。</div></div><button class="btn ghost" onclick="openDiplomacy()">外交</button></div></div>`;
+}
+function filterCharacters(){
+ if(peopleFilter==='全部') return state.characters;
+ if(peopleFilter==='可突破') return state.characters.filter(c=>c.status==='可突破');
+ if(peopleFilter==='天才') return state.characters.filter(c=>c.talent>=80);
+ if(peopleFilter==='寿元将尽') return state.characters.filter(c=>c.life-c.age<=20);
+ if(peopleFilter==='待婚配') return state.characters.filter(c=>c.age>=18&&c.age<=100&&!c.relations.includes('道侣'));
+ return state.characters;
+}
+function renderPeople(){
+ const filters=['全部','可突破','天才','寿元将尽','待婚配'];
+ const chars=filterCharacters();
+ $('#people').innerHTML=`<div class="section-title"><h2>族人</h2><small>${state.characters.length} 人 · 动态成长</small></div><div class="tabs">${filters.map(f=>`<button class="tabpill ${peopleFilter===f?'active':''}" onclick="setPeopleFilter('${f}')">${f}</button>`).join('')}</div><div class="list">${chars.length?chars.map(characterCard).join(''):'<div class="empty">当前没有符合条件的族人。</div>'}</div>`;
+}
+function characterCard(c){
+ const danger=c.life-c.age<=20;
+ return `<div class="person ${danger?'danger':''}"><div class="avatar ${c.talent>=85?'gold':''}">${c.name.slice(-1)}</div><div class="grow"><b>${c.name} ${c.gender}</b><small>${c.age}岁 · ${c.realm}${c.stage} · ${c.root}</small><div class="chips">${c.traits.map(t=>`<span class="chip">${t}</span>`).join('')}<span class="chip ${c.focus?'gold':''}">${c.focus?'重点培养':c.role}</span></div></div><button class="btn ghost" onclick="openPerson('${c.id}')">详情</button></div>`
+}
+function setPeopleFilter(f){peopleFilter=f;renderPeople()}
+function openPerson(id){
+ const c=state.characters.find(x=>x.id===id); if(!c)return;
+ modal(`${sheetHeader('族人详情',c.name)}<p>${c.desc}</p><div class="card"><div class="row"><div class="grow"><b>${c.realm}${c.stage} · ${c.root}</b><div class="meta">天赋 ${c.talent} · 道心 ${c.dao} · 根基 ${c.foundation} · 寿元 ${c.age}/${c.life}</div></div></div><div class="progress"><i style="width:${progressPct(c)}%"></i></div></div><div class="card"><b>关系与愿望</b><div class="meta" style="margin-top:5px">${c.relations}</div><div class="notice">当前愿望：${c.wish}</div></div><button class="choice" onclick="toggleFocus('${c.id}')"><b>${c.focus?'取消重点培养':'设为重点培养'}</b><small>重点人物会提高事件出场权重，但需要更多资源。</small></button><button class="choice" onclick="openLife('${c.id}')"><b>查看人物生平</b><small>查看突破、奇遇、关系变化与重大经历。</small></button>`)
+}
+function toggleFocus(id){const c=state.characters.find(x=>x.id===id);c.focus=!c.focus;saveState();closeModal();renderAll();toast(c.focus?'已设为重点培养':'已取消重点培养')}
+function openLife(id){const c=state.characters.find(x=>x.id===id);modal(`${sheetHeader('人物生平',c.name)}<div class="timeline"><div class="chron"><b>${state.year-c.age} 年 · 出生</b><p>出生于${state.family}，灵根：${c.root}。</p></div><div class="chron"><b>${Math.max(state.year-8,state.year-c.age+18)} 年 · 入道</b><p>${c.desc}</p></div><div class="chron"><b>${state.year} 年 · 当前</b><p>${c.role}；愿望：${c.wish}。</p></div></div>`) }
+function renderCultivation(){
+ const can=state.characters.filter(c=>c.realm==='炼气'&&parseInt(c.stage)>=9||c.status==='可突破');
+ const selected=state.characters.find(c=>c.id===state.selectedCultivator)||can[0]||state.characters[0];
+ const chance=breakChance(selected,'稳妥筑基');
+ $('#cultivation').innerHTML=`<div class="section-title"><h2>修炼 / 突破</h2><small>核心数值由代码结算</small></div><div class="card"><label class="formlabel">突破对象</label><select class="select" onchange="selectCultivator(this.value)">${state.characters.filter(c=>c.realm==='炼气').map(c=>`<option value="${c.id}" ${selected.id===c.id?'selected':''}>${c.name} · ${c.realm}${c.stage}</option>`).join('')}</select><div class="cultivate" style="margin-top:13px"><div class="ring" style="background:conic-gradient(var(--jade) 0 ${chance}%,#16392f ${chance}% 100%)"><span>${chance}%</span></div><div><div class="kicker">${selected.name}</div><h3 style="margin:5px 0">${selected.realm}${selected.stage} → 筑基</h3><div class="meta">${selected.root} · 道心 ${selected.dao} · 根基 ${selected.foundation}</div></div></div><div class="resources"><div class="res"><b>${state.inventory.foundationPill}</b><small>筑基丹</small></div><div class="res"><b>${state.inventory.thunderEssence}</b><small>雷髓</small></div><div class="res"><b>${selected.foundation}</b><small>根基</small></div><div class="res"><b>${selected.dao}</b><small>道心</small></div></div><div class="section-title"><h2>突破路线</h2><small>收益与风险不同</small></div><button class="choice" onclick="confirmBreak('${selected.id}','稳妥筑基')"><b>稳妥筑基 · ${breakChance(selected,'稳妥筑基')}%</b><small>消耗 1 枚筑基丹；失败代价较低。</small></button><button class="choice" onclick="confirmBreak('${selected.id}','雷道筑基')"><b>雷道筑基 · ${breakChance(selected,'雷道筑基')}%</b><small>消耗 2 份雷髓；雷灵根收益最大，成功可能获得“雷心”。</small></button><button class="choice" onclick="confirmBreak('${selected.id}','天道筑基')"><b>天道筑基 · ${breakChance(selected,'天道筑基')}%</b><small>不依赖丹药，但风险极高；成功根基上限显著提高。</small></button></div><div class="section-title"><h2>修炼安排</h2><small>资源有限</small></div><div class="card"><div class="row"><div class="avatar">闭</div><div class="grow"><b>闭关一月</b><div class="meta">消耗 0.15 万灵石，提高根基与道心，小概率触发感悟。</div></div><button class="btn jade" onclick="retreat('${selected.id}')">闭关</button></div></div>`;
+}
+function selectCultivator(id){state.selectedCultivator=id;saveState();renderCultivation()}
+function breakChance(c,type){
+ let base=38+(c.talent*.18)+(c.dao*.12)+(c.foundation*.14)+(ROOT_QUALITY[c.root]||40)*.08;
+ if(type==='稳妥筑基') base+=state.inventory.foundationPill>0?14:-30;
+ if(type==='雷道筑基') base+=(c.root==='雷灵根'?11:-12)+(state.inventory.thunderEssence>=2?4:-28)-12;
+ if(type==='天道筑基') base-=31;
+ return Math.round(clamp(base,5,94));
+}
+function confirmBreak(id,type){
+ const c=state.characters.find(x=>x.id===id), chance=breakChance(c,type);
+ let cost=type==='稳妥筑基'?'筑基丹 ×1':type==='雷道筑基'?'雷髓 ×2':'无丹药消耗';
+ modal(`${sheetHeader('突破确认',type)}<p>${c.name} 将尝试从 <b>${c.realm}${c.stage}</b> 突破至筑基。成功率 <b style="color:#e7ca85">${chance}%</b>。</p><div class="notice">消耗：${cost}。失败可能导致根基受损或虚弱。</div><button class="choice" onclick="executeBreak('${id}','${type}',${chance})"><b>立即突破</b><small>结算后结果会写入本地存档与家族大事记。</small></button><button class="choice" onclick="closeModal()"><b>继续准备</b><small>先闭关、提高道心或补充资源。</small></button>`)
+}
+function executeBreak(id,type,chance){
+ const c=state.characters.find(x=>x.id===id);
+ if(type==='稳妥筑基'){if(state.inventory.foundationPill<1){toast('筑基丹不足');return}state.inventory.foundationPill--}
+ if(type==='雷道筑基'){if(state.inventory.thunderEssence<2){toast('雷髓不足');return}state.inventory.thunderEssence-=2}
+ const ok=Math.random()*100<chance;
+ if(ok){c.realm='筑基';c.stage='初期';c.status='正常';c.life+=55;c.foundation=clamp(c.foundation+(type==='天道筑基'?16:type==='雷道筑基'?10:6),0,100);state.fortune+=1.6;state.reputation+=2;state.clanExp=clamp(state.clanExp+5,0,100);state.chronicles.push({year:state.year,text:`${c.name}以“${type}”成功筑基，成为家族新晋筑基修士。`});completeTask('t3');toast(`${c.name}突破成功，踏入筑基境`)}else{c.status='虚弱';c.foundation=clamp(c.foundation-rnd(3,9),0,100);c.dao=clamp(c.dao-rnd(1,6),0,100);state.fortune=clamp(state.fortune-.8,0,100);state.chronicles.push({year:state.year,text:`${c.name}尝试“${type}”失败，暂时进入虚弱期。`});toast(`${c.name}突破失败，根基受到影响`)}
+ saveState();closeModal();renderAll();
+}
+function retreat(id){const c=state.characters.find(x=>x.id===id);if(state.spirit<.15){toast('灵石不足');return}state.spirit-=.15;c.foundation=clamp(c.foundation+rnd(1.5,4),0,100);c.dao=clamp(c.dao+rnd(.5,2.5),0,100);if(Math.random()<.18){c.talent=clamp(c.talent+1,0,100);toast(`${c.name}闭关有所悟，天赋 +1`)}else toast(`${c.name}闭关一月，根基有所提升`);saveState();renderAll()}
+function renderWorld(){
+ $('#world').innerHTML=`<div class="section-title"><h2>${state.region}</h2><small>世界持续演化</small></div><div class="map"><button class="node gold" style="left:40%;top:33%" onclick="openLocation('secret')"><span class="dot">✦</span>天星秘境<br>限时</button><button class="node" style="left:8%;top:14%" onclick="openLocation('market')"><span class="dot">商</span>万宝商会</button><button class="node" style="right:7%;top:17%" onclick="openLocation('gu')"><span class="dot">顾</span>顾氏仙岛</button><button class="node purple" style="left:13%;bottom:13%" onclick="openLocation('abyss')"><span class="dot">渊</span>幽渊洞</button><button class="node" style="right:13%;bottom:10%" onclick="openLocation('mine')"><span class="dot">矿</span>青木灵矿</button></div><div class="section-title"><h2>探索队伍</h2><small>${state.expeditions.length} 支</small></div>${state.expeditions.length?state.expeditions.map(expeditionCard).join(''):'<div class="empty">暂无外出队伍。点击地图节点派遣族人。</div>'}<div class="card event" style="margin-top:11px"><b>世界局势</b><div class="meta" style="margin-top:5px">王氏关系 ${state.relations.王氏} · 顾氏关系 ${state.relations.顾氏>0?'+':''}${state.relations.顾氏} · 天剑宗关注 ${state.relations.天剑宗>0?'+':''}${state.relations.天剑宗}</div></div>`;
+}
+function expeditionCard(e){const loc=LOCATIONS[e.location];const total=e.totalMonths||loc.months;const done=total-e.monthsLeft;const pct=Math.round(done/total*100);const names=e.members.map(id=>state.characters.find(c=>c.id===id)?.name).filter(Boolean).join('、');return `<div class="expedition"><div class="avatar ${loc.risk==='极高'?'red':loc.risk==='高'?'gold':''}">${loc.name.slice(0,1)}</div><div class="grow"><b>${loc.name}</b><div class="meta">${names} · ${e.strategy} · 剩余 ${e.monthsLeft} 月</div><div class="bar"><i style="width:${pct}%"></i></div></div></div>`}
+function openLocation(key){
+ const loc=LOCATIONS[key];const available=state.characters.filter(c=>c.realm!=='凡人'&&c.status!=='虚弱');
+ modal(`${sheetHeader('世界探索',loc.name)}<p>${loc.desc}</p><div class="notice">风险：${loc.risk} · 预计耗时 ${loc.months} 月 · 可能收益 ${loc.reward[0]}～${loc.reward[1]} 万灵石</div><label class="formlabel">领队</label><select id="leaderSelect" class="select">${available.map(c=>`<option value="${c.id}">${c.name} · ${c.realm}${c.stage}</option>`).join('')}</select><label class="formlabel">探索策略</label><select id="strategySelect" class="select"><option>稳妥探索</option><option>均衡推进</option><option>深入争夺</option></select><button class="choice" onclick="startExpedition('${key}')"><b>派遣探索队</b><small>队伍离岛期间仍会推进时间，返程时统一结算。</small></button>`)
+}
+function startExpedition(key){const leader=$('#leaderSelect').value,strategy=$('#strategySelect').value;const loc=LOCATIONS[key];if(state.expeditions.some(e=>e.members.includes(leader))){toast('该族人已经外出');return}state.expeditions.push({id:'e'+Date.now(),location:key,members:[leader],strategy,monthsLeft:loc.months,totalMonths:loc.months});state.characters.find(c=>c.id===leader).status='外出';completeTask('t2');saveState();closeModal();renderAll();toast(`已派遣至${loc.name}`)}
+function renderGenealogy(){
+ const byGen={};state.characters.forEach(c=>(byGen[c.generation]??=[]).push(c));const gens=Object.keys(byGen).sort((a,b)=>a-b);
+ $('#genealogy').innerHTML=`<div class="section-title"><h2>${state.family}族谱</h2><small>传承 ${Math.max(...gens)-1} 代以上</small></div><div class="card tree-wrap"><div class="tree">${gens.map(g=>`<div class="gen">${byGen[g].slice(0,4).map(c=>`<div class="member" onclick="openPerson('${c.id}')"><div class="avatar ${c.talent>=85?'gold':''}">${c.name.slice(-1)}</div><b>${c.name}</b><small>第${g}代 · ${c.realm}</small></div>`).join('')}</div>`).join('')}</div></div><div class="section-title"><h2>家族大事记</h2><small>${state.chronicles.length} 条</small></div><div class="timeline">${state.chronicles.slice().reverse().slice(0,12).map(x=>`<div class="chron"><b>大乾历 ${x.year} 年</b><p>${x.text}</p></div>`).join('')}</div><div class="section-title"><h2>存档与安全</h2><small>仅保存在本机浏览器</small></div><div class="card"><div class="meta">当前版本不读取通讯录、相册、麦克风、短信或定位；不连接外部 AI；没有任何设备控制权限。存档仅使用浏览器 localStorage。</div><div class="actions"><button class="btn ghost" onclick="exportSave()">导出存档</button><button class="btn danger" onclick="confirmReset()">重开世界</button></div></div>`;
+}
+function openCurrentEvent(){
+ const e=state.currentEvent;if(!e)return;
+ if(e.id==='secret_main'){
+ modal(`${sheetHeader('重大事件',e.title)}<p>${e.desc}</p><div class="notice">${e.intel}</div><button class="choice" onclick="resolveMainEvent('稳妥')"><b>叶玄带队 · 稳妥探索</b><small>家族主力短暂离岛；收益稳定，风险较低。</small></button><button class="choice" onclick="resolveMainEvent('争夺')"><b>叶无忧争夺核心区</b><small>高风险高收益；可能提前触发个人机缘。</small></button><button class="choice" onclick="resolveMainEvent('放弃')"><b>按兵不动</b><small>没有伤亡风险，但会错失百年机缘。</small></button>`);return}
+ openGeneratedEvent(e);
+}
+function resolveMainEvent(route){
+ let text='';
+ if(route==='稳妥'){state.spirit+=2.4;state.fortune+=.7;text='叶玄带队稳妥探索天星秘境，带回灵石与药材。'}
+ if(route==='争夺'){if(Math.random()<.58){state.spirit+=5.2;state.fortune+=1.8;state.inventory.thunderEssence+=1;text='叶无忧冒险深入核心区，夺得一份稀有雷髓，并与王氏结怨。';state.relations.王氏-=8}else{state.fortune-=2.4;const c=state.characters.find(x=>x.id==='wuyou');c.status='虚弱';text='叶无忧在秘境核心区遭伏击，重伤而归。';}}
+ if(route==='放弃'){state.fortune-=.3;state.relations.王氏+=2;text='叶氏没有进入天星秘境，王氏获得了更多资源。'}
+ state.chronicles.push({year:state.year,text});state.currentEvent=null;completeTask('t1');saveState();closeModal();renderAll();toast('重大事件已结算')
+}
+function openGeneratedEvent(e){
+ const buttons=eventChoices(e.id).map((c,i)=>`<button class="choice" onclick="resolveGeneratedEvent('${e.id}',${i})"><b>${c.title}</b><small>${c.hint}</small></button>`).join('');
+ modal(`${sheetHeader(e.tag,e.title)}<p>${e.desc}</p><div class="notice">${e.intel}</div>${buttons}`)
+}
+function eventChoices(id){
+ const map={
+ merchant:[{title:'采购突破资源',hint:'花费灵石，补充筑基丹。'},{title:'出售药材',hint:'获得灵石，但消耗家族库存。'},{title:'只买情报',hint:'小额花费，提升声望与世界信息。'}],
+ wanderer:[{title:'收为客卿',hint:'增加人口与阵法收益，但存在背景风险。'},{title:'先行调查',hint:'花费灵石核查身份。'},{title:'拒绝庇护',hint:'最安全，但可能错失人才。'}],
+ mine:[{title:'强硬驱离王氏',hint:'维护矿权，关系恶化。'},{title:'谈判划界',hint:'收益较稳，关系小幅改善。'},{title:'暂时退让',hint:'减少冲突，但损失资源与声望。'}],
+ beast:[{title:'全族守岛',hint:'消耗灵石修阵，风险最低。'},{title:'主动猎杀',hint:'高风险，可获得妖兽材料。'},{title:'放弃外围产业',hint:'保人优先，经济损失较大。'}],
+ child:[{title:'立即测灵',hint:'花费资源，可能发现天才。'},{title:'由长老观察',hint:'不花资源，但结果推迟。'},{title:'按普通族人培养',hint:'稳妥但可能错过黄金期。'}],
+ auction:[{title:'携重资竞拍',hint:'花费巨大，有机会得到紫府线索。'},{title:'只参加交易',hint:'收益稳定，不争核心拍品。'},{title:'不参加',hint:'保存灵石。'}]
+ };
+ return map[id]||[{title:'谨慎处理',hint:'稳妥结算。'}]
+}
+function resolveGeneratedEvent(id,index){
+ let result='';
+ if(id==='merchant'){if(index===0){if(state.spirit>=2.8){state.spirit-=2.8;state.inventory.foundationPill++;result='购得一枚筑基丹。'}else result='灵石不足，交易未能完成。'}if(index===1){const sell=Math.min(6,state.inventory.herb);state.inventory.herb-=sell;state.spirit+=sell*.18;result=`出售 ${sell} 份灵药。`}if(index===2){state.spirit-=.3;state.reputation+=1;result='购得一批东海势力情报。'}}
+ if(id==='wanderer'){if(index===0){const n={id:'guest'+Date.now(),name:'沈川',gender:'♂',generation:0,age:73,realm:'炼气',stage:'七层',root:'三灵根',traits:['阵道','谨慎'],talent:66,dao:64,foundation:61,life:102,role:'客卿',wish:'摆脱旧仇',status:'正常',focus:false,relations:'新投靠客卿',desc:'来历复杂的散修，掌握一门残缺阵法。'};state.characters.push(n);state.reputation+=2;result='沈川成为家族客卿。'}if(index===1){state.spirit-=.25;state.reputation+=1;result='调查确认其仇家来自小型散修团体。'}if(index===2){state.fortune-=.2;result='家族拒绝庇护，散修离岛。'}}
+ if(id==='mine'){if(index===0){state.relations.王氏-=10;state.spirit+=1.2;state.reputation+=2;result='王氏暂退，但双方关系恶化。'}if(index===1){state.relations.王氏+=3;state.spirit+=.6;result='双方重新划定矿区界线。'}if(index===2){state.spirit-=.8;state.reputation-=1;result='家族暂时让出部分矿区。'}}
+ if(id==='beast'){if(index===0){state.spirit-=.9;state.fortune+=.5;result='护岛大阵成功挡住兽潮。'}if(index===1){if(Math.random()<.63){state.spirit+=2.1;state.reputation+=2;result='猎杀成功，收获大量妖兽材料。'}else{state.fortune-=1.8;result='猎杀受挫，多名族人受伤。'}}if(index===2){state.spirit-=1.6;result='外围产业损失，但族人无重大伤亡。'}}
+ if(id==='child'){if(index===0){state.spirit-=.18;const c=state.characters.find(x=>x.id==='linger');if(c){if(Math.random()<.35){c.root='天灵根';c.talent=96;c.status='天才';state.fortune+=3;result='测灵石大放异彩：叶灵儿竟是天灵根！';state.chronicles.push({year:state.year,text:'叶灵儿测出天灵根，家族上下震动。'})}else{c.root='双灵根';c.talent=72;c.status='正常';result='叶灵儿测出双灵根，资质上佳。'}}}if(index===1){result='长老决定继续观察，测灵推迟。'}if(index===2){result='叶灵儿继续按普通族人培养。'}}
+ if(id==='auction'){if(index===0){if(state.spirit>=5){state.spirit-=5;state.clanExp+=8;state.reputation+=3;result='竞得紫府功法残卷，家族晋升道路更清晰。'}else result='灵石不足，未能竞得核心拍品。'}if(index===1){state.spirit+=.7;result='通过交易赚取一笔差价。'}if(index===2){result='叶氏没有参加此次拍卖会。'}}
+ state.chronicles.push({year:state.year,text:`${EVENT_POOL.find(e=>e.id===id)?.title||'家族事件'}：${result}`});state.currentEvent=null;saveState();closeModal();renderAll();toast(result)
+}
+function openDiplomacy(){modal(`${sheetHeader('家族外交','顾氏仙岛')}<p>当前两族关系 <b>${state.relations.顾氏>0?'+':''}${state.relations.顾氏}</b>。顾氏希望扩大联姻与商贸。</p><button class="choice" onclick="doDiplomacy('trade')"><b>扩大贸易</b><small>花费少量资源，提高关系并获得稳定收益。</small></button><button class="choice" onclick="doDiplomacy('marriage')"><b>提出联姻</b><small>显著提高关系，但不强制指定具体族人。</small></button><button class="choice" onclick="doDiplomacy('distance')"><b>保持距离</b><small>不消耗资源，也不会获得外交收益。</small></button>`)}
+function doDiplomacy(type){if(type==='trade'){state.spirit+=.35;state.relations.顾氏+=3;toast('商贸扩大，顾氏关系 +3')}if(type==='marriage'){state.relations.顾氏+=8;state.fortune+=.4;state.chronicles.push({year:state.year,text:'叶氏与顾氏达成联姻意向，两族关系进一步加深。'});toast('联姻意向达成，顾氏关系 +8')}if(type==='distance')toast('家族决定暂时保持距离');saveState();closeModal();renderAll()}
+function completeTask(id){const t=state.tasks.find(x=>x.id===id);if(!t||t.done)return;t.done=true;if(id==='t1')state.fortune+=1;if(id==='t2')state.spirit+=.5;if(id==='t3')state.reputation+=2}
+function advanceMonth(){
+ state.month++;if(state.month>12){state.month=1;state.year++;state.characters.forEach(c=>c.age++);handleAgingAndBirths()}
+ // economy
+ state.spirit+=.32 + state.characters.filter(c=>c.role.includes('商贸')||c.role.includes('外务')).length*.07;state.spirit-=state.characters.length*.008;
+ // expedition progress
+ state.expeditions.forEach(e=>e.monthsLeft--);const completed=state.expeditions.filter(e=>e.monthsLeft<=0);state.expeditions=state.expeditions.filter(e=>e.monthsLeft>0);completed.forEach(resolveExpedition);
+ // recover
+ state.characters.forEach(c=>{if(c.status==='虚弱'&&Math.random()<.48)c.status=c.realm==='炼气'&&parseInt(c.stage)>=9?'可突破':'正常'});
+ // events
+ if(!state.currentEvent&&Math.random()<.64){state.currentEvent=structuredClone(EVENT_POOL[Math.floor(Math.random()*EVENT_POOL.length)])}
+ // world changes
+ if(Math.random()<.22)state.relations.王氏+=Math.random()<.5?-2:1;if(Math.random()<.18)state.relations.顾氏+=1;
+ state.fortune=clamp(state.fortune+rnd(-.25,.32),0,100);state.clanExp=clamp(state.clanExp,0,100);
+ saveState();renderAll();toast(`时间推进至 ${state.year} 年 ${monthName(state.month)}`)
+}
+function resolveExpedition(e){
+ const loc=LOCATIONS[e.location], leader=state.characters.find(c=>c.id===e.members[0]);if(leader)leader.status=leader.realm==='炼气'&&parseInt(leader.stage)>=9?'可突破':'正常';
+ let risk=loc.risk==='极高'?.48:loc.risk==='高'?.32:loc.risk==='中'?.18:.07;if(e.strategy==='稳妥探索')risk-=.08;if(e.strategy==='深入争夺')risk+=.12;
+ if(Math.random()<risk){state.fortune=clamp(state.fortune-1.3,0,100);if(leader){leader.status='虚弱';leader.dao=clamp(leader.dao-2,0,100)}state.chronicles.push({year:state.year,text:`${leader?.name||'探索队'}探索${loc.name}遭遇意外，受伤返回。`})}
+ else{let reward=rnd(loc.reward[0],loc.reward[1]);if(e.strategy==='深入争夺')reward*=1.25;state.spirit+=reward;state.fortune=clamp(state.fortune+.6,0,100);if(leader){leader.dao=clamp(leader.dao+rnd(.5,2.5),0,100);leader.foundation=clamp(leader.foundation+rnd(.5,2.2),0,100)}state.chronicles.push({year:state.year,text:`${leader?.name||'探索队'}从${loc.name}平安归来，带回约 ${reward.toFixed(1)} 万灵石价值的资源。`})}
+}
+function handleAgingAndBirths(){
+ const deaths=[];state.characters.forEach(c=>{if(c.age>=c.life&&Math.random()<.55)deaths.push(c)});deaths.forEach(c=>{state.characters=state.characters.filter(x=>x.id!==c.id);state.chronicles.push({year:state.year,text:`${c.name}寿元已尽，坐化于青崖岛。`});state.fortune=Math.max(0,state.fortune-.5)});
+ if(state.characters.length<24&&Math.random()<.38){const surn='叶', given=['清河','知微','景行','星阑','长风','照月','明烛','若水'][Math.floor(Math.random()*8)];const gender=Math.random()<.5?'♂':'♀';const roots=['五灵根','四灵根','三灵根','双灵根'];let root=roots[Math.floor(Math.random()*roots.length)];if(Math.random()<.05)root=Math.random()<.5?'冰灵根':'雷灵根';const c={id:'born'+Date.now(),name:surn+given,gender,generation:8,age:0,realm:'凡人',stage:'',root:'未测',traits:['幼童'],talent:0,dao:35,foundation:20,life:90,role:'族中幼童',wish:'平安长大',status:'未测灵',focus:false,relations:'新生族人',desc:'出生于家族的新一代。'};state.characters.push(c);state.chronicles.push({year:state.year,text:`族中新添子嗣：${c.name}。`})}
+}
+function exportSave(){const text=JSON.stringify(state,null,2);const blob=new Blob([text],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`苍岚仙族_${state.year}年存档.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('存档已导出')}
+function confirmReset(){modal(`${sheetHeader('重开世界','确认重置存档')}<p>这会删除当前本地存档，并重新生成初始世界。此操作不可撤销。</p><button class="choice" onclick="resetGame()"><b style="color:#eeb6b6">确认重开</b><small>删除当前世界并重新开始。</small></button><button class="choice" onclick="closeModal()"><b>取消</b></button>`)}
+function resetGame(){state=structuredClone(initialState);localStorage.removeItem('canglan_family_v02');saveState();closeModal();renderAll();toast('新的世界已经开始')}
+function renderAll(){renderHeader();renderHome();renderPeople();renderCultivation();renderWorld();renderGenealogy()}
+$('#advanceBtn').onclick=advanceMonth;
+renderAll();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+</script>
+</body>
+</html>
